@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Return Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
+        .container { background: white; padding: 30px; border-radius: 8px; max-width: 600px; margin: 0 auto; }
+        h2 { color: #333; text-align: center; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .btn { 
+            background: #dc3545; 
+            color: white; 
+            padding: 12px 30px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-top: 10px;
+        }
+        .btn:hover { background: #c82333; }
+        .back-link { display: inline-block; margin-top: 15px; color: #007bff; }
+        .success { color: green; font-weight: bold; }
+        .warn { color: orange; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <h2>↩️ Return Book</h2>
+
+        <h:messages globalOnly="true" infoClass="success" warnClass="warn" errorClass="error"/>
+
+        <h:form>
+            <div class="form-group">
+                <h:outputLabel value="Select Issued Book:" for="transaction"/>
+                <h:selectOneMenu id="transaction" value="#{returnBookBean.transactionId}" 
+                               required="true" requiredMessage="Please select a transaction">
+                    <f:selectItem itemLabel="-- Select Book to Return --" itemValue="" noSelectionOption="true"/>
+                    <f:selectItems value="#{returnBookBean.issuedTransactions}" 
+                                 var="trans" 
+                                 itemValue="#{trans.id}" 
+                                 itemLabel="#{trans.book.title} - #{trans.member.name} (Due: #{trans.dueDate})"/>
+                </h:selectOneMenu>
+            </div>
+
+            <h:commandButton value="Return Book" action="#{returnBookBean.returnBook}" 
+                           styleClass="btn"/>
+        </h:form>
+
+        <h:link value="← Back to Home" outcome="home" styleClass="back-link"/>
+    </div>
+</h:body>
+</html>
